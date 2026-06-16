@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Dashboard</title>
+    <link rel="stylesheet" href="/style/guset.css">
+</head>
+<body>
+
+<a class="back" href="/templets/rolepage.html">← Back to Role Selection</a>
+
+<!-- ================= HEADER ================ -->
+<section class="welcome-card">
+    <div class="profile-icon">👤</div>
+    <div>
+        <h2>Welcome, Sarah Mitchell</h2>
+        <p>We hope you're enjoying your stay</p>
+
+        <div class="info-boxes">
+            <div class="info"> 
+                <span>Room Number</span>
+                <strong>305</strong>
+            </div>
+
+            <div class="info">
+                <span>Room Type</span>
+                <strong>Deluxe Suite</strong>
+            </div>
+
+            <div class="info">
+                <span>Check-out Date</span>
+                <strong>Dec 18, 2025</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SERVICES ================ -->
+<h2 class="section-title">Housekeeping Services</h2>
+
+<div class="services-grid">
+
+    <div class="service-box" onclick="openModal('Clean My Room')">
+        <div class="icon blue">✨</div>
+        <h3>Clean My Room</h3>
+        <p>Request service</p>
+    </div>
+
+    <div class="service-box" onclick="openModal('Change Sheets')">
+        <div class="icon purple">🛏</div>
+        <h3>Change Sheets</h3>
+        <p>Request service</p>
+    </div>
+
+    <div class="service-box" onclick="openModal('Bathroom Supplies')">
+        <div class="icon teal">💧</div>
+        <h3>Bathroom Supplies</h3>
+        <p>Request service</p>
+    </div>
+
+    <div class="service-box" onclick="openModal('Food Tray Request')">
+        <div class="icon orange">🍽</div>
+        <h3>Food Tray Request</h3>
+        <p>Request service</p>
+    </div>
+
+</div>
+
+<!-- ================= PARKING ================ -->
+<section class="parking card">
+    <h2>Parking Reservation</h2>
+    <p>Reserve a parking slot during your stay</p>
+
+    <div class="spots-tag">● 12 Available Spots</div>
+
+    <div class="parking-grid">
+        <div>
+            <label>Entry Time</label>
+            <input type="datetime-local">
+        </div>
+
+        <div>
+            <label>Exit Time</label>
+            <input type="datetime-local">
+        </div>
+    </div>
+
+    <label>Vehicle Information</label>
+    <input type="text" placeholder="Enter license plate number">
+
+    <button class="reserve-btn">🚗 Reserve Parking Spot</button>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h2 id="modal-title">Service Request</h2>
+        <p>Your request will be processed shortly</p>
+
+        <label>Additional Notes (Optional)</label>
+        <textarea placeholder="Any specific requirements..."></textarea>
+
+        <label>Preferred Time</label>
+        <select>
+            <option>As soon as possible</option>
+            <option>Within 1 hour</option>
+            <option>Today</option>
+            <option>Tomorrow</option>
+        </select>
+
+        <div class="modal-actions">
+            <button class="submit-btn">Submit Request</button>
+            <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function openModal(serviceName) {
+    document.getElementById("modal-title").innerText = serviceName;
+    document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
+
+
+

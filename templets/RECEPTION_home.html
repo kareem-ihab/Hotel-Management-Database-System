@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Receptionist Dashboard</title>
+  <link rel="stylesheet" href="/style/RECEPTION.css">
+</head>
+<body>
+  <a class="back" href="/templets/rolepage.html">← Back to Role Selection</a>
+
+  <header class="header card">
+    <h1>Receptionist Dashboard</h1>
+    <p class="muted">Room Booking, Check-in & Check-out Management</p>
+  </header>
+
+  <!-- BUTTONS instead of tabs -->
+  <div class="tabs card">
+    <button class="tab-btn active">New Booking & Check-in</button>
+    <a href="/templets/chekout_.html" class="tab-btn">Check-out</a>
+  </div>
+
+  <div class="content">
+    <!-- Left: rooms -->
+    <section class="rooms card">
+      <h2>Available Rooms</h2>
+
+      <div class="rooms-grid">
+
+        <!-- Room 101 -->
+        <div class="room-box available"
+             data-room="101"
+             data-type="Single"
+             data-price="89">
+          <span class="status">available</span>
+          <h3>Room 101</h3>
+          <p class="type">Single</p>
+          <p class="price">$89/night</p>
+        </div>
+
+        <!-- Room 102 -->
+        <div class="room-box occupied"
+             data-room="102"
+             data-type="Single"
+             data-price="89">
+          <span class="status">occupied</span>
+          <h3>Room 102</h3>
+          <p class="type">Single</p>
+          <p class="price">$89/night</p>
+        </div>
+
+        <!-- Room 103 -->
+        <div class="room-box available"
+             data-room="103"
+             data-type="Double"
+             data-price="129">
+          <span class="status">available</span>
+          <h3>Room 103</h3>
+          <p class="type">Double</p>
+          <p class="price">$129/night</p>
+        </div>
+
+        <!-- Room 104 -->
+        <div class="room-box available"
+             data-room="104"
+             data-type="Double"
+             data-price="129">
+          <span class="status">available</span>
+          <h3>Room 104</h3>
+          <p class="type">Double</p>
+          <p class="price">$129/night</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Right: booking form -->
+    <aside class="details card">
+      <h2>Booking Details</h2>
+
+      <!-- Selected room info -->
+      <div id="selected-room" class="selected-room">
+        Select a room to start booking
+      </div>
+
+      <form class="booking-form" action="#" onsubmit="return false;">
+        <label>Guest Name</label>
+        <input type="text" placeholder="Enter guest name">
+
+        <label>ID Number</label>
+        <input type="text" placeholder="Enter ID number">
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter phone number">
+
+        <label>Check-in Date</label>
+        <input type="date">
+
+        <label>Expected Check-out</label>
+        <input type="date">
+
+        <label>Number of Nights</label>
+        <input type="number" min="1" value="1">
+
+        <div class="payment-box">
+          <h3>Payment Details</h3>
+
+          <label>Payment Method</label>
+          <select>
+            <option>Cash</option>
+            <option>Credit Card</option>
+          </select>
+
+          <label>Card Number</label>
+          <input type="text" placeholder="1234 5678 9012 3456">
+
+          <div class="row">
+            <div class="col">
+              <label>Expiry</label>
+              <input type="text" placeholder="MM/YY">
+            </div>
+            <div class="col narrow">
+              <label>CVV</label>
+              <input type="text" placeholder="123">
+            </div>
+          </div>
+        </div>
+
+        <button class="btn final" type="submit">Check-in & Payment</button>
+      </form>
+
+    </aside>
+  </div>
+
+  <!-- SCRIPT FOR ROOM SELECTION -->
+  <script>
+    const roomBoxes = document.querySelectorAll(".room-box");
+    const display = document.getElementById("selected-room");
+
+    roomBoxes.forEach(box => {
+      box.addEventListener("click", () => {
+
+        // Can't select OCCUPIED rooms
+        if (box.classList.contains("occupied")) {
+          alert("This room is currently occupied.");
+          return;
+        }
+
+        // Make selection highlight
+        roomBoxes.forEach(b => b.classList.remove("selected"));
+        box.classList.add("selected");
+
+        // Extract data
+        const room = box.dataset.room;
+        const type = box.dataset.type;
+        const price = box.dataset.price;
+
+        // Show selected room summary
+        display.innerHTML = `
+          <strong>Room Number:</strong> ${room}<br>
+          <strong>Room Type:</strong> ${type}<br>
+          <strong>Price per night:</strong> $${price}
+        `;
+      });
+    });
+  </script>
+
+</body>
+</html>

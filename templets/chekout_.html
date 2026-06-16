@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Check-out — Receptionist</title>
+  <link rel="stylesheet" href="/style/chekout.css">
+</head>
+<body>
+  <a class="back" href="/templets/RECEPTION_home.html">← Back to Reception</a>
+
+  <header class="header card">
+    <h1>Check-out</h1>
+    <p class="muted">Complete guest check-out and process final payment</p>
+  </header>
+
+  <div class="content">
+    <!-- LEFT: occupied rooms as FORMS + quick load by room number -->
+    <section class="rooms card">
+      <h2 class="section-title">Occupied Rooms</h2>
+
+      <!-- quick loader -->
+      
+
+      <div class="rooms-grid" id="rooms-grid">
+        <!-- room form 1 -->
+        <form class="room-form occupied" data-room="102" onsubmit="return false;">
+          <div class="room-head">
+            <h3>Room 102</h3>
+            <span class="status">occupied</span>
+          </div>
+
+          <label>Room Number</label>
+          <input type="text" name="room" value="102" readonly>
+
+          <label>Guest Name</label>
+          <input type="text" name="guest" value="John Smith" readonly>
+
+          <label>Check-in Date</label>
+          <input type="date" name="checkin" value="2025-12-10" readonly>
+
+          <label>Expected Check-out</label>
+          <input type="date" name="checkout" value="2025-12-12" readonly>
+
+          <label>Price / night</label>
+          <input type="text" name="price" value="89" readonly>
+
+          <div class="room-actions">
+            <button class="btn small select-room" type="button">Select</button>
+          </div>
+        </form>
+
+        <!-- room form 2 -->
+        <form class="room-form occupied" data-room="203" onsubmit="return false;">
+          <div class="room-head">
+            <h3>Room 203</h3>
+            <span class="status">occupied</span>
+          </div>
+
+          <label>Room Number</label>
+          <input type="text" name="room" value="203" readonly>
+
+          <label>Guest Name</label>
+          <input type="text" name="guest" value="Sarah Johnson" readonly>
+
+          <label>Check-in Date</label>
+          <input type="date" name="checkin" value="2025-12-11" readonly>
+
+          <label>Expected Check-out</label>
+          <input type="date" name="checkout" value="2025-12-12" readonly>
+
+          <label>Price / night</label>
+          <input type="text" name="price" value="189" readonly>
+
+          <div class="room-actions">
+            <button class="btn small select-room" type="button">Select</button>
+          </div>
+        </form>
+
+        <!-- add more occupied-room forms here if needed -->
+      </div>
+    </section>
+
+    <!-- RIGHT: checkout summary -->
+    <aside class="details card">
+      <h2>Check-out Summary</h2>
+
+      <div class="room-summary" id="summary">
+        <div><strong>Room Number:</strong> <span id="room-number">—</span></div>
+        <div><strong>Guest Name:</strong> <span id="guest-name">—</span></div>
+        <div><strong>Check-in Date:</strong> <span id="checkin">—</span></div>
+        <div><strong>Expected Check-out:</strong> <span id="checkout">—</span></div>
+        <div class="small-muted">$ <span id="price">—</span>/night</div>
+      </div>
+
+      <div class="bill" id="bill">
+        <div class="line"><div>Room charges (<span id="nights">0</span> nights)</div><div>$<span id="line-price">0</span> × <span id="nights2">0</span></div></div>
+        <div class="line"><div>Subtotal</div><div>$<span id="subtotal">0</span></div></div>
+        <div class="line"><div>Tax (10%)</div><div>$<span id="tax">0</span></div></div>
+        <hr>
+        <div class="line total"><div>Total</div><div>$<span id="total">0</span></div></div>
+      </div>
+
+      <form class="checkout-form" id="checkout-form" onsubmit="return false;">
+        <label>Payment Method</label>
+        <select id="payment-method">
+          <option>Cash</option>
+          <option>Credit Card</option>
+        </select>
+
+        <label>Notes</label>
+        <textarea id="notes" rows="3" placeholder="Any additional notes..."></textarea>
+
+        <button class="btn danger" id="complete-btn" type="button">Complete Check-out</button>
+      </form>
+    </aside>
+  </div>
+
+<script>
+/*
+  JS behavior:
+  - clicking a room's Select button fills the right summary
+  - entering a room number in the quick loader and clicking Load fills the summary (if found)
+  - Complete Check-out marks the room as available (UI) and clears summary
+*/
+
+function formatMoney(n){ return (n).toFixed(2); }
+
+function populateSummary(fromForm){
+  const room = fromForm.querySelector('[name="room"]').value;
+  const guest = fromForm.querySelector('[name="guest"]').value;
+  const checkin = fromForm.querySelector('[name="checkin"]').value;
+  const checkout = fromForm.querySelector('[name="checkout"]').value;
+  const price = parseFloat(fromForm.querySelector('[name="price"]').value) || 0;
+
+  // compute nights (simple difference in days)
+  let nights = 1;
+  try {
+    const d1 = new Date(checkin);
+    const d2 = new Date(checkout);
+    const diff = Math.round((d2 - d1) / (1000*60*60*24));
+    nights = (diff>0)? diff : 1;
+  } catch(e){ nights = 1; }
+
+  // fill summary DOM
+  document.getElementById('room-number').textContent = room;
+  document.getElementById('guest-name').textContent = guest;
+  document.getElementById('checkin').textContent = checkin;
+  document.getElementById('checkout').textContent = checkout;
+  document.getElementById('price').textContent = formatMoney(price);
+
+  document.getElementById('nights').textContent = nights;
+  document.getElementById('nights2').textContent = nights;
+  document.getElementById('line-price').textContent = formatMoney(price);
+  const subtotal = price * nights;
+  const tax = subtotal * 0.10;
+  const total = subtotal + tax;
+
+  document.getElementById('subtotal').textContent = formatMoney(subtotal);
+  document.getElementById('tax').textContent = formatMoney(tax);
+  document.getElementById('total').textContent = formatMoney(total);
+
+  // mark selected room visually
+  document.querySelectorAll('.room-form').forEach(r=> r.classList.remove('selected'));
+  fromForm.classList.add('selected');
+}
+
+// wire Select buttons
+document.querySelectorAll('.select-room').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const form = e.target.closest('.room-form');
+    if(form) populateSummary(form);
+  });
+});
+
+// quick loader by room number
+document.getElementById('quick-btn').addEventListener('click', ()=>{
+  const val = document.getElementById('quick-room').value.trim();
+  if(!val) return alert('Enter a room number');
+  const target = document.querySelector('.room-form[data-room="'+val+'"]');
+  if(!target) return alert('Room '+val+' not found or not occupied');
+  populateSummary(target);
+  // scroll summary into view on narrow screens
+  document.getElementById('summary').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+// Complete check-out behavior
+document.getElementById('complete-btn').addEventListener('click', ()=>{
+  const roomNum = document.getElementById('room-number').textContent;
+  if(!roomNum || roomNum==='—'){ alert('Select a room first'); return; }
+  if(!confirm('Complete check-out for room '+roomNum+' ?')) return;
+
+  // mark room as available in the left column (UI only)
+  const form = document.querySelector('.room-form[data-room="'+roomNum+'"]');
+  if(form){
+    form.classList.remove('occupied');
+    form.classList.add('available');
+    form.querySelector('.status').textContent = 'available';
+    // change price/guest etc remain but visually show available style
+  }
+
+  // Clear summary
+  document.getElementById('room-number').textContent = '—';
+  document.getElementById('guest-name').textContent = '—';
+  document.getElementById('checkin').textContent = '—';
+  document.getElementById('checkout').textContent = '—';
+  document.getElementById('price').textContent = '—';
+  document.getElementById('nights').textContent = '0';
+  document.getElementById('nights2').textContent = '0';
+  document.getElementById('line-price').textContent = '0';
+  document.getElementById('subtotal').textContent = '0';
+  document.getElementById('tax').textContent = '0';
+  document.getElementById('total').textContent = '0';
+  alert('Check-out completed for room '+roomNum);
+});
+</script>
+
+</body>
+</html>

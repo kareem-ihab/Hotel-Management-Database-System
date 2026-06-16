@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Rooms</title>
+<link rel="stylesheet" href="/style/manage-rooms.css">
+</head>
+<body>
+
+<!-- Hidden toggles -->
+<input type="checkbox" id="edit-room-modal" class="modal-toggle">
+<input type="checkbox" id="add-room-modal" class="modal-toggle">
+<a href="/templets/admin_home.html" class="back-btn">← Back</a>
+
+
+<div class="page-container">
+
+    <h1>Manage Rooms</h1>
+    <p class="subtitle">View and manage all hotel rooms</p>
+
+    <div class="top-bar">
+        <label for="add-room-modal" class="add-room-btn">➕ Add New Room</label>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Room Number</th>
+                    <th>Room Type</th>
+                    <th>Status</th>
+                    <th>Price per Night</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>101</td>
+                    <td>Single</td>
+                    <td><span class="status available">Available</span></td>
+                    <td>$89</td>
+                    <td><label for="edit-room-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>102</td>
+                    <td>Single</td>
+                    <td><span class="status occupied">Occupied</span></td>
+                    <td>$89</td>
+                    <td><label for="edit-room-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>103</td>
+                    <td>Double</td>
+                    <td><span class="status available">Available</span></td>
+                    <td>$129</td>
+                    <td><label for="edit-room-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>104</td>
+                    <td>Double</td>
+                    <td><span class="status available">Available</span></td>
+                    <td>$129</td>
+                    <td><label for="edit-room-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>201</td>
+                    <td>Suite</td>
+                    <td><span class="status available">Available</span></td>
+                    <td>$249</td>
+                    <td><label for="edit-room-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>202</td>
+                    <td>Suite</td>
+                    <td><span class="status maintenance">Maintenance</span></td>
+                    <td>$249</td>
+                    <td><label for="edit-room-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ========================= MODAL OVERLAY ========================= -->
+<div class="modal-overlay"></div>
+
+<!-- ========================= EDIT ROOM MODAL ======================== -->
+<div class="modal-box edit-box">
+    <h2>Edit Room</h2>
+
+    <form>
+        <label>Room Number</label>
+        <input type="number" placeholder="Enter room number">
+
+        <label>Room Type</label>
+        <select>
+            <option>Single</option>
+            <option>Double</option>
+            <option>Suite</option>
+        </select>
+
+        <label>Status</label>
+        <select>
+            <option>Available</option>
+            <option>Occupied</option>
+            <option>Maintenance</option>
+        </select>
+
+        <label>Price per Night</label>
+        <input type="number" placeholder="$0">
+
+        <div class="modal-buttons">
+            <label for="edit-room-modal" class="cancel-btn">Cancel</label>
+            <button type="submit" class="save-btn">Save</button>
+        </div>
+    </form>
+</div>
+
+<!-- ========================= ADD ROOM MODAL ========================= -->
+<div class="modal-box add-box">
+    <h2>Add New Room</h2>
+
+    <form>
+        <label>Room Number</label>
+        <input type="number" placeholder="Enter room number">
+
+        <label>Room Type</label>
+        <select>
+            <option>Single</option>
+            <option>Double</option>
+            <option>Suite</option>
+        </select>
+
+        <label>Status</label>
+        <select>
+            <option>Available</option>
+            <option>Occupied</option>
+            <option>Maintenance</option>
+        </select>
+
+        <label>Price per Night</label>
+        <input type="number" placeholder="$0">
+
+        <div class="modal-buttons">
+            <label for="add-room-modal" class="cancel-btn">Cancel</label>
+            <button type="submit" class="save-btn">Add Room</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

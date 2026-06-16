@@ -1,0 +1,76 @@
+:root{
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2a64ff;
+  --success: #12b060;
+  --danger: #e63b3b;
+  --shadow: 0 12px 30px rgba(27,36,59,0.06);
+  --border: #e6edf3;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* base */
+html,body{height:100%;margin:0;background:var(--bg);color:#111}
+body{padding:26px}
+
+/* cards & header */
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;margin-bottom:14px}
+.header{margin-bottom:14px}
+.header h1{margin:0;font-size:22px}
+.header .muted{color:var(--muted);margin-top:6px}
+
+/* layout */
+.content{display:flex;gap:22px;align-items:start}
+.rooms{flex:1}
+.details{flex:0.6;min-width:320px}
+
+/* quick loader */
+.quick-load input{padding:10px;border-radius:8px;border:1px solid var(--border);flex:1}
+.quick-load .btn.small{padding:10px 12px}
+
+/* rooms grid as stacked forms */
+.rooms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:900px){.rooms-grid{grid-template-columns:1fr}}
+
+/* each room form styling */
+.room-form{background:#fff;border:1px solid #f0dede;border-radius:10px;padding:14px;box-shadow:0 6px 18px rgba(27,36,59,0.03)}
+.room-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.room-head h3{margin:0;font-size:18px}
+.room-form label{display:block;font-weight:600;margin-top:8px;color:#222}
+.room-form input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--border);margin-top:6px;box-sizing:border-box;background:#fafafa}
+.room-form input[readonly]{color:#333;opacity:0.95}
+.room-form .status{font-size:13px;padding:6px 10px;border-radius:999px;background:#fff0f0;color:var(--danger);border:1px solid rgba(224,36,36,0.06)}
+
+.room-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.btn.small{padding:8px 12px;border-radius:8px;background:#2a64ff;color:#fff;border:none;cursor:pointer;font-weight:700}
+
+/* state styles */
+.room-form.occupied{border-color:#ffd6d6;background:#fff5f5}
+.room-form.available{border-color:#bdeec1;background:#f6fff8}
+.room-form.selected{box-shadow:0 12px 30px rgba(42,100,255,0.08);transform:translateY(-4px);border-color:#2a64ff}
+
+/* details (right) */
+.room-summary{background:#fbfdff;border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid #eef6ff}
+.bill{background:#f4fbff;border:1px solid #d7ecff;padding:12px;border-radius:10px;margin-top:10px}
+.bill .line{display:flex;justify-content:space-between;margin-bottom:8px}
+.bill hr{border:none;border-top:1px solid #dfeeff;margin:10px 0}
+.bill .total{font-weight:700}
+.small-muted{color:var(--muted);font-size:13px;margin-top:6px}
+
+/* checkout form */
+.checkout-form label{display:block;margin:12px 0 6px;color:#222;font-weight:600}
+.checkout-form select, .checkout-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);box-sizing:border-box;margin-bottom:12px}
+.checkout-form textarea{resize:vertical}
+
+/* buttons */
+.btn{display:inline-block;padding:12px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;margin-top:14px;width:100%}
+.danger{background:var(--danger);color:white;font-size:16px;box-shadow:0 10px 30px rgba(230,59,59,0.12)}
+
+/* responsive */
+@media (max-width:900px){
+  .content{flex-direction:column}
+  .details{order:2}
+  .rooms{order:1}
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housekeeping Dashboard</title>
+<link rel="stylesheet" href="/style/HOUSEKEEPING.css">
+</head>
+
+<body>
+     <a href="/templets/rolepage.html" class="back">← Back to role selection</a>
+
+<header class="header">
+    <h1>Housekeeping Dashboard</h1>
+    <div class="user-info">
+        <span class="name">Welcome, Ahmed</span>
+        <span class="badge">5 New Requests</span>
+    </div>
+</header>
+
+<div class="tabs">
+    <div class="tab active">All Requests</div>
+    <div class="tab">Pending</div>
+    <div class="tab">In Progress</div>
+    <div class="tab">Completed</div>
+</div>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <section class="request-list">
+
+        <h2>Service Requests</h2>
+
+        <!-- REQUEST 1 -->
+        <a href="request_details.html" class="request-card pending">
+            <div class="req-header">
+                <span class="status pending">Pending</span>
+                <span class="time">10:25 AM</span>
+            </div>
+            <h3>Clean My Room</h3>
+            <p>Guest: Sarah Mitchell</p>
+            <p>Room: 305</p>
+        </a>
+
+        <!-- REQUEST 2 -->
+        <a href="request_details.html" class="request-card progress">
+            <div class="req-header">
+                <span class="status progress">In Progress</span>
+                <span class="time">09:40 AM</span>
+            </div>
+            <h3>Bathroom Supplies</h3>
+            <p>Guest: John Smith</p>
+            <p>Room: 202</p>
+        </a>
+
+        <!-- REQUEST 3 -->
+        <a href="request_details.html" class="request-card completed">
+            <div class="req-header">
+                <span class="status completed">Completed</span>
+                <span class="time">Yesterday</span>
+            </div>
+            <h3>Change Sheets</h3>
+            <p>Guest: Mona Ali</p>
+            <p>Room: 118</p>
+        </a>
+
+    </section>
+
+</div>
+
+</body>
+</html>

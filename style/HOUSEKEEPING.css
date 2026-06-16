@@ -1,0 +1,140 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.header {
+    background: #fff;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.header .name {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.badge {
+    background: #007bff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 12px;
+    padding: 20px 30px;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: #e8ecf3;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab.active {
+    background: #007bff;
+    color: white;
+}
+
+/* Main layout */
+.container {
+    padding: 20px 30px;
+}
+
+/* LEFT SIDE */
+.request-list {
+    width: 100%;
+}
+
+.request-card {
+    display: block;
+    text-decoration: none;
+    color: #000;
+    background: white;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.req-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.status.pending { background: #ffdd57; }
+.status.progress { background: #4da3ff; color: white; }
+.status.completed { background: #4cd964; color: white; }
+.status.rejected { background: #ff4c4c; color: white; }
+
+/* Details Page */
+.back {
+    display: inline-block;
+    margin: 20px;
+    text-decoration: none;
+    color: #007bff;
+    font-size: 18px;
+}
+
+.details-panel.wide {
+    width: 60%;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.detail-box label {
+    font-weight: bold;
+    margin-top: 15px;
+    display: block;
+}
+
+.field {
+    background: #f7f7f7;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 5px;
+}
+
+.accept-btn,
+.reject-btn,
+.complete-btn {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.accept-btn { background: #007bff; color: white; }
+.reject-btn { background: #ff4c4c; color: white; }
+.complete-btn { background: #4cd964; color: white; }
+
+.full {
+    width: 100%;
+}

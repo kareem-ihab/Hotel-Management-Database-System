@@ -1,0 +1,81 @@
+/* General Page Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(to bottom right, #eef4ff, #ffffff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* Roles Grid */
+.roles {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Role Card */
+.role-card {
+    width: 230px;
+    padding: 25px 20px;
+    background: white;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #333;
+    border: 2px solid transparent;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition: 0.25s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* Hover Effect */
+.role-card:hover {
+    border-color: #3877ff;
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(56,119,255,0.25);
+}
+
+/* Icons */
+.icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+    color: #3877ff;
+}
+
+/* Title inside card */
+.role-card h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Description */
+.role-card p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #666;
+}

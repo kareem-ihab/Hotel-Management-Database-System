@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Housekeeping Staff</title>
+<link rel="stylesheet" href="/style/Housekeeping_manege.css">
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<a href="/templets/admin_home.html" class="back-btn">← Back</a>
+
+<!-- HIDDEN MODALS TOGGLES -->
+<input type="checkbox" id="edit-modal" class="modal-toggle">
+<input type="checkbox" id="add-modal" class="modal-toggle">
+
+<div class="page-container">
+
+    <h1>Manage Housekeeping Staff</h1>
+    <p class="subtitle">View and manage housekeeping team members</p>
+
+    <div class="top-bar">
+        <label for="add-modal" class="add-btn">➕ Add Staff</label>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Shift</th>
+                    <th>Assigned Floor</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Maria Gonzalez</td>
+                    <td>Morning (6AM - 2PM)</td>
+                    <td>Floor 1</td>
+                    <td><span class="status active">Active</span></td>
+                    <td><label for="edit-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>Liam Carter</td>
+                    <td>Evening (2PM - 10PM)</td>
+                    <td>Floor 2</td>
+                    <td><span class="status active">Active</span></td>
+                    <td><label for="edit-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>Ava Thompson</td>
+                    <td>Night (10PM - 6AM)</td>
+                    <td>Floor 3</td>
+                    <td><span class="status leave">On Leave</span></td>
+                    <td><label for="edit-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+                <tr>
+                    <td>Noah Miller</td>
+                    <td>Morning (6AM - 2PM)</td>
+                    <td>Floor 4</td>
+                    <td><span class="status active">Active</span></td>
+                    <td><label for="edit-modal" class="edit-btn">✏️ Edit</label></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="modal-overlay"></div>
+
+<!-- EDIT MODAL -->
+<div class="modal-box edit-box">
+    <h2>Edit Staff Member</h2>
+
+    <form>
+        <label>Name</label>
+        <input type="text">
+
+        <label>Shift</label>
+        <select>
+            <option>Morning (6AM - 2PM)</option>
+            <option>Evening (2PM - 10PM)</option>
+            <option>Night (10PM - 6AM)</option>
+        </select>
+
+        <label>Assigned Floor</label>
+        <select>
+            <option>Floor 1</option>
+            <option>Floor 2</option>
+            <option>Floor 3</option>
+            <option>Floor 4</option>
+        </select>
+
+        <label>Status</label>
+        <select>
+            <option>Active</option>
+            <option>On Leave</option>
+        </select>
+
+        <div class="modal-buttons">
+            <label for="edit-modal" class="cancel-btn">Cancel</label>
+            <button class="save-btn" type="submit">Save</button>
+        </div>
+    </form>
+</div>
+
+<!-- ADD MODAL -->
+<div class="modal-box add-box">
+    <h2>Add Staff Member</h2>
+
+    <form>
+        <label>Name</label>
+        <input type="text">
+
+        <label>Shift</label>
+        <select>
+            <option>Morning (6AM - 2PM)</option>
+            <option>Evening (2PM - 10PM)</option>
+            <option>Night (10PM - 6AM)</option>
+        </select>
+
+        <label>Assigned Floor</label>
+        <select>
+            <option>Floor 1</option>
+            <option>Floor 2</option>
+            <option>Floor 3</option>
+            <option>Floor 4</option>
+        </select>
+
+        <label>Status</label>
+        <select>
+            <option>Active</option>
+            <option>On Leave</option>
+        </select>
+
+        <div class="modal-buttons">
+            <label for="add-modal" class="cancel-btn">Cancel</label>
+            <button class="save-btn" type="submit">Add</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+:root{
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2a64ff;
+  --success: #12b060;
+  --danger: #e63b3b;
+  --shadow: 0 12px 30px rgba(27,36,59,0.06);
+  --border: #e6edf3;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* page */
+html,body{height:100%;margin:0;background:var(--bg);color:#111}
+body{padding:26px}
+
+/* small helpers */
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.back{display:inline-block;color:var(--muted);text-decoration:none;margin-bottom:14px}
+
+/* header */
+.header{margin-bottom:14px}
+.header h1{margin:0;font-size:22px}
+.header .muted{color:var(--muted);margin-top:6px}
+
+/* tabs (visual only) */
+.tabs{display:flex;gap:12px;padding:12px;border-radius:10px;margin-bottom:18px}
+.tabs input{display:none}
+.tabs label{background:#eef3fb;padding:8px 14px;border-radius:8px;color:var(--muted);cursor:pointer;font-weight:600}
+#tab-booking:checked + label[for="tab-booking"], #tab-checkout:checked + label[for="tab-checkout"]{
+  background:transparent;color:var(--accent);box-shadow:0 6px 18px rgba(42,100,255,0.06)
+}
+
+/* layout: left rooms + right details (right smaller) */
+.content{display:flex;gap:22px;align-items:start}
+.rooms{flex:1}
+.details{flex:0.55;min-width:300px}
+
+/* rooms grid */
+.rooms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:900px){.content{flex-direction:column}.rooms-grid{grid-template-columns:1fr}.details{min-width:auto}}
+
+/* room box */
+.room-box{position:relative;padding:18px;border-radius:10px;border:2px solid transparent;background:linear-gradient(180deg, #fff, #fbfeff)}
+.room-box h3{margin:4px 0 8px;font-size:18px}
+.room-box .type{color:var(--muted);margin-bottom:10px}
+.room-box .price{color:#666;font-weight:600}
+
+/* status label top-right */
+.room-box .status{
+  position:absolute;
+  right:12px;
+  top:10px;
+  font-size:13px;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:700;
+}
+
+/* colors per status */
+.room-box.available{border-color:#bdeec1;background:#f6fff8}
+.room-box.available .status{background:#e9fbf0;color:var(--success);border:1px solid rgba(31,191,111,0.08)}
+
+.room-box.occupied{border-color:#ffd6d6;background:#fff5f5}
+.room-box.occupied .status{background:#fff0f0;color:var(--danger);border:1px solid rgba(224,36,36,0.06)}
+
+.room-box:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(27,36,59,0.04)}
+
+/* form fields */
+.booking-form label{display:block;margin:12px 0 6px;color:#222;font-weight:600}
+.booking-form input, .booking-form select, .booking-form textarea{
+  width:100%;
+  padding:11px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  font-size:14px;
+  outline:none;
+  box-sizing:border-box;
+}
+.booking-form input:focus, .booking-form select:focus{box-shadow:0 6px 18px rgba(42,100,255,0.06);border-color:rgba(42,100,255,0.18)}
+
+/* payment box */
+.payment-box{margin-top:16px;padding:14px;border-radius:10px;background:#f0f6ff;border:1px solid #dfeeff}
+.payment-box h3{margin-top:0}
+
+/* row for expiry/cvv */
+.row{display:flex;gap:12px}
+.col{flex:1}
+.col.narrow{flex:0 0 110px}
+
+/* final button */
+.btn{display:inline-block;padding:12px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;margin-top:14px;width:100%}
+.final{background:var(--success);color:#fff;font-size:16px;box-shadow:0 10px 30px rgba(18,176,96,0.12)}
+
+/* small screens adjust */
+@media (max-width:780px){
+  .content{flex-direction:column}
+  .details{order:2}
+  .rooms{order:1}
+}
+
+
+.tab-btn{
+  padding:10px 20px;
+  background:#eef3fb;
+  border-radius:8px;
+  color:#555;
+  font-weight:600;
+  cursor:pointer;
+  border:none;
+  text-decoration:none;
+}
+
+.tab-btn.active{
+  background:white;
+  color:#2a64ff;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
